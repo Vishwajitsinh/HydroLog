@@ -1,0 +1,7 @@
+{
+  "eval_id": 1,
+  "eval_name": "sentry-setup-pii",
+  "skill_name": "rn-analytics-crash",
+  "prompt": "I need crash reporting in HydroLog using Sentry. But I'm worried about leaking user PII \u2014 Sentry breadcrumbs and event data could include names, emails, etc. Can you walk me through the setup AND show me how to scrub PII from events before they're sent?",
+  "assertions": []
+}

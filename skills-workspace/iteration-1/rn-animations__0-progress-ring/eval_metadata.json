@@ -1,0 +1,7 @@
+{
+  "eval_id": 0,
+  "eval_name": "progress-ring",
+  "skill_name": "rn-animations",
+  "prompt": "On the HydroLog home screen I want a big circular progress ring showing what % of the daily water goal the user has hit. It should animate smoothly when they log water (not jump). I'm using React Native + Expo. Show me how to build this \u2014 the ring should be ~240px, blue accent, animate over ~800ms.",
+  "assertions": []
+}

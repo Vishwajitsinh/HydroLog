@@ -1,0 +1,7 @@
+{
+  "eval_id": 2,
+  "eval_name": "explain-store-pattern",
+  "skill_name": "expo-rn-scaffolding",
+  "prompt": "I have a working scaffold but my Zustand store is getting messy. Right now I'm storing both `todayLogs` (an array) AND `todayTotal` (a number) and they keep getting out of sync. What's the right way to structure the state?",
+  "assertions": []
+}

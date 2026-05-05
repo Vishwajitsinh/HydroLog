@@ -1,0 +1,7 @@
+{
+  "eval_id": 2,
+  "eval_name": "review-prompt-timing",
+  "skill_name": "mobile-aso",
+  "prompt": "When should I prompt users to leave a review for HydroLog? I don't want to be annoying \u2014 just one well-timed prompt that gets a 4 or 5 star review. What's the ideal moment in the user lifecycle, and how do I implement it in Expo?",
+  "assertions": []
+}

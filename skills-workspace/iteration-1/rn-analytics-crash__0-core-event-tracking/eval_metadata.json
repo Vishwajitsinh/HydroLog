@@ -1,0 +1,7 @@
+{
+  "eval_id": 0,
+  "eval_name": "core-event-tracking",
+  "skill_name": "rn-analytics-crash",
+  "prompt": "I want to know if HydroLog is working \u2014 are users finishing onboarding, logging water, hitting the paywall, subscribing? I've heard PostHog is good for product analytics. What events should I track (don't drown me in 50 events \u2014 give me the minimum that answers strategic questions), and where should I put the track() calls in my React Native code?",
+  "assertions": []
+}

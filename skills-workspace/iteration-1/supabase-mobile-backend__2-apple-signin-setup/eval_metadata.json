@@ -1,0 +1,7 @@
+{
+  "eval_id": 2,
+  "eval_name": "apple-signin-setup",
+  "skill_name": "supabase-mobile-backend",
+  "prompt": "Apple is rejecting my app for not offering Sign in with Apple alongside Google sign-in. I'm using Supabase auth. How do I add Apple sign-in to my Expo app? Walk me through Apple Developer console + Supabase dashboard config + the actual RN code.",
+  "assertions": []
+}

@@ -1,0 +1,7 @@
+{
+  "eval_id": 1,
+  "eval_name": "permission-timing",
+  "skill_name": "expo-notifications",
+  "prompt": "Should I ask for notification permission on first app launch in HydroLog? I keep seeing apps that pop the system permission dialog before I've even seen what the app does, and I always say no. What's the right place to ask in my onboarding flow?",
+  "assertions": []
+}

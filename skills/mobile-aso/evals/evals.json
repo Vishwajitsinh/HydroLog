@@ -1,0 +1,23 @@
+{
+  "skill_name": "mobile-aso",
+  "evals": [
+    {
+      "id": 0,
+      "name": "full-listing-copy",
+      "prompt": "I'm submitting HydroLog (a water intake tracker, $4.99/mo premium) to the App Store and Google Play next week. Write me the App Name (≤30 chars), Subtitle (iOS, ≤30 chars), Short Description (Android, ≤80 chars), and the iOS Keywords field (≤100 chars, comma-separated, no overlap with Name/Subtitle). Optimize for the keywords 'water tracker', 'hydration app', 'water reminder'.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "screenshot-strategy",
+      "prompt": "What should my 5 App Store screenshots show for HydroLog, in what order? My main features are: one-tap glass logging, animated character that fills as you drink, circular progress ring, 7-day streak history, and smart 2-hour reminders. Tell me what to put in each screenshot and what caption text to overlay.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "review-prompt-timing",
+      "prompt": "When should I prompt users to leave a review for HydroLog? I don't want to be annoying — just one well-timed prompt that gets a 4 or 5 star review. What's the ideal moment in the user lifecycle, and how do I implement it in Expo?",
+      "files": []
+    }
+  ]
+}

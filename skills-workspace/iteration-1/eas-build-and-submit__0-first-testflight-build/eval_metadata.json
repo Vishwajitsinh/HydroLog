@@ -1,0 +1,7 @@
+{
+  "eval_id": 0,
+  "eval_name": "first-testflight-build",
+  "skill_name": "eas-build-and-submit",
+  "prompt": "I've finished the MVP of HydroLog and want to get it onto TestFlight for 10 beta testers. I have an Expo project, an Apple Developer account, and `eas-cli` installed. What's the exact sequence of commands and what do I need to set up first? I'm on Windows so no Mac.",
+  "assertions": []
+}

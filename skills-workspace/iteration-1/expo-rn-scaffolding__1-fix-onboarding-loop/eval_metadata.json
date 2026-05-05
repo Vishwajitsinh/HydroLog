@@ -1,0 +1,7 @@
+{
+  "eval_id": 1,
+  "eval_name": "fix-onboarding-loop",
+  "skill_name": "expo-rn-scaffolding",
+  "prompt": "Bug in my Expo app \u2014 every time I close and reopen the app, the onboarding flow starts over even though I've completed it. I'm using Zustand with persist + AsyncStorage. The store value `onboardingComplete` is set to true when onboarding finishes, and I'm reading it in app/_layout.tsx to decide whether to show (onboarding) or (tabs). What's going wrong?",
+  "assertions": []
+}

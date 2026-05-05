@@ -1,0 +1,23 @@
+{
+  "skill_name": "supabase-mobile-backend",
+  "evals": [
+    {
+      "id": 0,
+      "name": "schema-and-rls",
+      "prompt": "I'm building HydroLog (water tracker). I need a Supabase Postgres schema for storing per-tap water logs (ml + timestamp) and user profiles (name, weight_kg, daily_goal_ml, timezone). Each user must only ever read or write their own rows. Can you give me the SQL to create the tables AND the RLS policies, plus tell me how to verify the policies actually work?",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "offline-sync-pattern",
+      "prompt": "I want my React Native app to feel instant even when the user has spotty connectivity. Right now every time the user taps the glass icon, my code calls `supabase.from('water_logs').insert(...)` and the UI freezes for 200-400ms. Sometimes the request fails entirely if they're on the subway. What's the correct pattern? I'm using Zustand + AsyncStorage already.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "apple-signin-setup",
+      "prompt": "Apple is rejecting my app for not offering Sign in with Apple alongside Google sign-in. I'm using Supabase auth. How do I add Apple sign-in to my Expo app? Walk me through Apple Developer console + Supabase dashboard config + the actual RN code.",
+      "files": []
+    }
+  ]
+}

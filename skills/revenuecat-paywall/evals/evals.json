@@ -1,0 +1,23 @@
+{
+  "skill_name": "revenuecat-paywall",
+  "evals": [
+    {
+      "id": 0,
+      "name": "full-paywall-setup",
+      "prompt": "I need to add a paywall to HydroLog (my water tracker app). Plans: $4.99/mo monthly, $29.99/yr annual (with 7-day free trial), and a $59.99 lifetime option. I want to use RevenueCat. Walk me through everything — what to do in App Store Connect, what to do in the RevenueCat dashboard, and the actual RN code for the paywall screen with all three plans displayed.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "premium-gate-feature",
+      "prompt": "In HydroLog I want premium users to see a 30-day analytics chart but free users to see a 7-day chart with a 'Upgrade to see more' CTA. How do I check if the current user is premium using RevenueCat in React Native, and how do I keep that check fast (no API call every render)?",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "restore-and-rejection",
+      "prompt": "Apple just rejected my app, citing Guideline 3.1.1. The reviewer note says: 'We were unable to find a way to restore previously purchased subscriptions.' I'm using RevenueCat. Where exactly do I need to add a restore button, and what code do I call?",
+      "files": []
+    }
+  ]
+}

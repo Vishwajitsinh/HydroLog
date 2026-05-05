@@ -1,0 +1,23 @@
+{
+  "skill_name": "rn-animations",
+  "evals": [
+    {
+      "id": 0,
+      "name": "progress-ring",
+      "prompt": "On the HydroLog home screen I want a big circular progress ring showing what % of the daily water goal the user has hit. It should animate smoothly when they log water (not jump). I'm using React Native + Expo. Show me how to build this — the ring should be ~240px, blue accent, animate over ~800ms.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "glass-button-feel",
+      "prompt": "The 'tap to log 250ml' glass icon button in my app feels dead. How can I make it feel more responsive — should squish on press, give haptic feedback, and bounce back. Beginner-friendly please.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "lottie-character-fill",
+      "prompt": "I have a Lottie animation of a water bottle character that I want to fill in sync with the user's progress to their daily goal. So if they're at 50% of their goal, the character should be 50% filled. I'm using lottie-react-native. How do I drive the animation frame from a React state value rather than autoplay?",
+      "files": []
+    }
+  ]
+}

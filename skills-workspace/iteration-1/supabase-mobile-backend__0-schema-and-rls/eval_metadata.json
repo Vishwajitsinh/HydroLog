@@ -1,0 +1,7 @@
+{
+  "eval_id": 0,
+  "eval_name": "schema-and-rls",
+  "skill_name": "supabase-mobile-backend",
+  "prompt": "I'm building HydroLog (water tracker). I need a Supabase Postgres schema for storing per-tap water logs (ml + timestamp) and user profiles (name, weight_kg, daily_goal_ml, timezone). Each user must only ever read or write their own rows. Can you give me the SQL to create the tables AND the RLS policies, plus tell me how to verify the policies actually work?",
+  "assertions": []
+}

@@ -1,0 +1,7 @@
+{
+  "eval_id": 1,
+  "eval_name": "premium-gate-feature",
+  "skill_name": "revenuecat-paywall",
+  "prompt": "In HydroLog I want premium users to see a 30-day analytics chart but free users to see a 7-day chart with a 'Upgrade to see more' CTA. How do I check if the current user is premium using RevenueCat in React Native, and how do I keep that check fast (no API call every render)?",
+  "assertions": []
+}

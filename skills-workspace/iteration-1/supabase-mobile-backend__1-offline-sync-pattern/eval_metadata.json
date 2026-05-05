@@ -1,0 +1,7 @@
+{
+  "eval_id": 1,
+  "eval_name": "offline-sync-pattern",
+  "skill_name": "supabase-mobile-backend",
+  "prompt": "I want my React Native app to feel instant even when the user has spotty connectivity. Right now every time the user taps the glass icon, my code calls `supabase.from('water_logs').insert(...)` and the UI freezes for 200-400ms. Sometimes the request fails entirely if they're on the subway. What's the correct pattern? I'm using Zustand + AsyncStorage already.",
+  "assertions": []
+}

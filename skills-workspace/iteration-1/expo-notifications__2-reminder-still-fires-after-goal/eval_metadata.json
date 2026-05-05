@@ -1,0 +1,7 @@
+{
+  "eval_id": 2,
+  "eval_name": "reminder-still-fires-after-goal",
+  "skill_name": "expo-notifications",
+  "prompt": "Bug: I hit my water goal at 4pm but I still got a 6pm 'time to drink water' notification. The reminder logic must not be checking goal status. Here's roughly what I'm doing: I schedule 6 notifications when the app starts (every 2 hours from 8am to 8pm). What's the right architecture so reminders cancel when the goal is met?",
+  "assertions": []
+}

@@ -1,0 +1,23 @@
+{
+  "skill_name": "expo-notifications",
+  "evals": [
+    {
+      "id": 0,
+      "name": "smart-2hr-reminders",
+      "prompt": "For HydroLog I want smart reminders: every 2 hours during the day, but only fire if the user hasn't hit their daily water goal yet. Once they hit the goal, no more reminders today. Plus a morning kickstart at 7am and an evening check-in at 8pm. How do I implement this with expo-notifications? Where do I trigger the rescheduling logic?",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "permission-timing",
+      "prompt": "Should I ask for notification permission on first app launch in HydroLog? I keep seeing apps that pop the system permission dialog before I've even seen what the app does, and I always say no. What's the right place to ask in my onboarding flow?",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "reminder-still-fires-after-goal",
+      "prompt": "Bug: I hit my water goal at 4pm but I still got a 6pm 'time to drink water' notification. The reminder logic must not be checking goal status. Here's roughly what I'm doing: I schedule 6 notifications when the app starts (every 2 hours from 8am to 8pm). What's the right architecture so reminders cancel when the goal is met?",
+      "files": []
+    }
+  ]
+}

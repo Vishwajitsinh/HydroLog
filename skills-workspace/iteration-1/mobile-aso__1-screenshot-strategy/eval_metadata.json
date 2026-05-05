@@ -1,0 +1,7 @@
+{
+  "eval_id": 1,
+  "eval_name": "screenshot-strategy",
+  "skill_name": "mobile-aso",
+  "prompt": "What should my 5 App Store screenshots show for HydroLog, in what order? My main features are: one-tap glass logging, animated character that fills as you drink, circular progress ring, 7-day streak history, and smart 2-hour reminders. Tell me what to put in each screenshot and what caption text to overlay.",
+  "assertions": []
+}

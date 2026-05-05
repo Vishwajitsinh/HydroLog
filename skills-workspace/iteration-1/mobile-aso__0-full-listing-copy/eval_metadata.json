@@ -1,0 +1,7 @@
+{
+  "eval_id": 0,
+  "eval_name": "full-listing-copy",
+  "skill_name": "mobile-aso",
+  "prompt": "I'm submitting HydroLog (a water intake tracker, $4.99/mo premium) to the App Store and Google Play next week. Write me the App Name (\u226430 chars), Subtitle (iOS, \u226430 chars), Short Description (Android, \u226480 chars), and the iOS Keywords field (\u2264100 chars, comma-separated, no overlap with Name/Subtitle). Optimize for the keywords 'water tracker', 'hydration app', 'water reminder'.",
+  "assertions": []
+}

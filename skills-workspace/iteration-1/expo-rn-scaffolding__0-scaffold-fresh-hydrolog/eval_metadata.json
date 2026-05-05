@@ -1,0 +1,7 @@
+{
+  "eval_id": 0,
+  "eval_name": "scaffold-fresh-hydrolog",
+  "skill_name": "expo-rn-scaffolding",
+  "prompt": "I just installed Node and want to start building HydroLog, my water tracking app. It needs three tabs (Home/Progress/Settings), a Zustand store for water logs that persists when I close the app, and an onboarding flow that asks for the user's weight and computes a daily ml goal (35ml per kg). Can you walk me through scaffolding this from scratch? I'm a beginner so please be specific about what files to create and what to put in them.",
+  "assertions": []
+}

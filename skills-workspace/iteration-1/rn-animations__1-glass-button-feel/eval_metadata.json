@@ -1,0 +1,7 @@
+{
+  "eval_id": 1,
+  "eval_name": "glass-button-feel",
+  "skill_name": "rn-animations",
+  "prompt": "The 'tap to log 250ml' glass icon button in my app feels dead. How can I make it feel more responsive \u2014 should squish on press, give haptic feedback, and bounce back. Beginner-friendly please.",
+  "assertions": []
+}

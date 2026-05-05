@@ -1,0 +1,23 @@
+{
+  "skill_name": "eas-build-and-submit",
+  "evals": [
+    {
+      "id": 0,
+      "name": "first-testflight-build",
+      "prompt": "I've finished the MVP of HydroLog and want to get it onto TestFlight for 10 beta testers. I have an Expo project, an Apple Developer account, and `eas-cli` installed. What's the exact sequence of commands and what do I need to set up first? I'm on Windows so no Mac.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "ota-hotfix",
+      "prompt": "After launch a user reported a crash on the Settings screen when they tap 'Change goal'. I've fixed the bug in JS only — no native module changes. I don't want to wait 24-72 hrs for App Store review just to push this fix. How do I get the fix to existing users immediately using EAS?",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "eas-json-profiles",
+      "prompt": "Help me write an eas.json with three build profiles for HydroLog: a development profile (for daily coding with the dev menu), a preview profile (for sending APK files to Android beta testers), and a production profile (for the App Store + Play Store). What should each profile contain and why?",
+      "files": []
+    }
+  ]
+}

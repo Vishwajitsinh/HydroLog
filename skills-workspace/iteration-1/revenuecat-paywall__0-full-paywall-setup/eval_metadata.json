@@ -1,0 +1,7 @@
+{
+  "eval_id": 0,
+  "eval_name": "full-paywall-setup",
+  "skill_name": "revenuecat-paywall",
+  "prompt": "I need to add a paywall to HydroLog (my water tracker app). Plans: $4.99/mo monthly, $29.99/yr annual (with 7-day free trial), and a $59.99 lifetime option. I want to use RevenueCat. Walk me through everything \u2014 what to do in App Store Connect, what to do in the RevenueCat dashboard, and the actual RN code for the paywall screen with all three plans displayed.",
+  "assertions": []
+}

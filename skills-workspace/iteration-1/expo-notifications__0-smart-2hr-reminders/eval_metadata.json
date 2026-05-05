@@ -1,0 +1,7 @@
+{
+  "eval_id": 0,
+  "eval_name": "smart-2hr-reminders",
+  "skill_name": "expo-notifications",
+  "prompt": "For HydroLog I want smart reminders: every 2 hours during the day, but only fire if the user hasn't hit their daily water goal yet. Once they hit the goal, no more reminders today. Plus a morning kickstart at 7am and an evening check-in at 8pm. How do I implement this with expo-notifications? Where do I trigger the rescheduling logic?",
+  "assertions": []
+}

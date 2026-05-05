@@ -1,0 +1,7 @@
+{
+  "eval_id": 2,
+  "eval_name": "restore-and-rejection",
+  "skill_name": "revenuecat-paywall",
+  "prompt": "Apple just rejected my app, citing Guideline 3.1.1. The reviewer note says: 'We were unable to find a way to restore previously purchased subscriptions.' I'm using RevenueCat. Where exactly do I need to add a restore button, and what code do I call?",
+  "assertions": []
+}

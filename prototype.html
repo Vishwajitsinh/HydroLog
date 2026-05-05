@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HydroLog — interactive prototype</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  background: #f5f7fa;
+  color: #1a202c;
+  min-height: 100vh;
+  padding: 32px 16px 64px;
+}
+.wrap { max-width: 760px; margin: 0 auto; }
+.intro h1 { font-size: 24px; font-weight: 600; margin: 0 0 6px; }
+.intro p { color: #475569; margin: 0 0 24px; font-size: 14px; line-height: 1.6; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+.col-label { font-size: 12px; color: #64748b; text-align: center; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; }
+.phone {
+  background: #1a1a1a;
+  border-radius: 30px;
+  padding: 9px;
+  aspect-ratio: 9 / 19.5;
+  display: flex;
+  flex-direction: column;
+  max-width: 340px;
+  margin: 0 auto;
+  width: 100%;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+.screen-home, .screen-paywall {
+  border-radius: 22px;
+  flex: 1;
+  padding: 16px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+.screen-home { background: #E6F1FB; }
+.screen-paywall { background: white; }
+.statusbar { display: flex; justify-content: space-between; font-size: 11px; font-weight: 500; color: #0C447C; margin-bottom: 10px; }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.greeting { font-size: 14px; font-weight: 500; color: #0C447C; }
+.streak {
+  background: #FAC775; color: #633806;
+  padding: 3px 9px; border-radius: 12px;
+  font-size: 11px; font-weight: 500;
+  display: flex; align-items: center; gap: 4px;
+}
+.weekdots { display: flex; gap: 4px; justify-content: center; margin-bottom: 8px; }
+.weekdots span { width: 8px; height: 8px; border-radius: 50%; }
+.ring-area { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+.ring-readout { position: absolute; bottom: 14px; text-align: center; }
+.ring-num { font-size: 24px; font-weight: 600; color: #0C447C; letter-spacing: -0.02em; }
+.ring-sub { font-size: 11px; color: #185FA5; }
+.quick-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 10px; }
+.glass-btn {
+  background: white; border: 1px solid #B5D4F4;
+  border-radius: 10px; padding: 10px 4px;
+  font-size: 12px; color: #0C447C; font-weight: 500;
+  cursor: pointer; transition: transform 0.15s, background 0.15s;
+}
+.glass-btn:hover { background: #F0F8FF; transform: translateY(-1px); }
+.glass-btn:active { transform: scale(0.94); }
+.glass-btn.primary { background: #185FA5; color: white; border-color: #185FA5; }
+.glass-btn.primary:hover { background: #1E6FBE; }
+.tab-bar {
+  background: white; border-radius: 12px; margin-top: 8px;
+  padding: 6px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px;
+}
+.tab { display: flex; flex-direction: column; align-items: center; padding: 5px 4px; border-radius: 8px; gap: 3px; color: #888780; }
+.tab.active { color: #185FA5; background: #E6F1FB; }
+.tab span { font-size: 9px; font-weight: 500; }
+.celebration {
+  position: absolute; inset: 0;
+  background: rgba(255,255,255,0.94);
+  display: none; flex-direction: column;
+  align-items: center; justify-content: center;
+  border-radius: 22px; z-index: 10;
+}
+.celebration.show { display: flex; }
+.cel-title { font-size: 22px; font-weight: 600; color: #185FA5; margin-bottom: 4px; }
+.cel-msg { font-size: 12px; color: #444441; margin-bottom: 14px; text-align: center; padding: 0 16px; line-height: 1.5; }
+.reset-btn {
+  background: white; border: 1px solid #B5D4F4; color: #185FA5;
+  padding: 7px 14px; border-radius: 8px; font-size: 12px; cursor: pointer; font-weight: 500;
+}
+.reset-btn:hover { background: #E6F1FB; }
+.skip { text-align: right; font-size: 14px; color: #888780; margin-bottom: 6px; }
+.pw-icon { display: block; margin: 0 auto; }
+.pw-title { font-size: 18px; font-weight: 600; color: #0C447C; text-align: center; margin: 6px 0 2px; }
+.pw-sub { font-size: 12px; color: #444441; text-align: center; margin-bottom: 10px; }
+.plan {
+  border: 1px solid #B5D4F4; border-radius: 12px;
+  padding: 10px 12px; margin-bottom: 6px; position: relative;
+}
+.plan.featured { border: 2px solid #185FA5; background: #E6F1FB; }
+.plan-row { display: flex; justify-content: space-between; align-items: center; }
+.plan-name { font-size: 13px; font-weight: 600; color: #0C447C; }
+.plan-price { font-size: 14px; font-weight: 600; color: #185FA5; }
+.plan-sub { font-size: 10px; color: #444441; margin-top: 1px; }
+.plan-badge {
+  position: absolute; top: -10px; right: 12px;
+  background: #FAC775; color: #633806;
+  font-size: 9px; padding: 2px 7px; border-radius: 8px; font-weight: 600;
+}
+.feat-list { margin: 0 0 8px; padding: 0; list-style: none; font-size: 11px; color: #444441; line-height: 1.7; }
+.feat-list li { display: flex; align-items: center; gap: 6px; }
+.cta {
+  background: #185FA5; color: white; border: none;
+  padding: 11px; border-radius: 10px;
+  font-size: 13px; font-weight: 600; margin-top: auto;
+  cursor: pointer; transition: background 0.15s;
+}
+.cta:hover { background: #1E6FBE; }
+.restore { text-align: center; font-size: 10px; color: #185FA5; margin-top: 6px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="intro">
+    <h1>HydroLog — interactive prototype</h1>
+    <p>This is a clickable mockup. Tap the quick-log buttons on the left phone to add water — watch the ring fill, the droplet character rise, and the celebration fire when you hit your daily goal of 2,450 ml. The right phone is a static paywall mockup.</p>
+  </div>
+
+  <div class="grid">
+    <div>
+      <div class="col-label">Home — interactive</div>
+      <div class="phone">
+        <div class="screen-home">
+          <div class="statusbar"><span>9:41</span><span>•••</span></div>
+          <div class="header">
+            <div class="greeting">Hi Vishwajitsinh</div>
+            <div class="streak">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="#633806"><path d="M12 2c0 4-3 6-3 10a3 3 0 0 0 6 0c0-1-1-2-1-2s2 2 2 5a4 4 0 0 1-8 0c0-5 4-9 4-13z"/></svg>
+              <span id="streak">3</span>
+            </div>
+          </div>
+          <div class="weekdots">
+            <span style="background: #185FA5;"></span>
+            <span style="background: #185FA5;"></span>
+            <span style="background: #185FA5;"></span>
+            <span style="background: #B5D4F4;"></span>
+            <span style="background: #B5D4F4;"></span>
+            <span style="background: #B5D4F4;"></span>
+            <span style="background: #B5D4F4; outline: 2px solid #185FA5; outline-offset: 1px;"></span>
+          </div>
+          <div class="ring-area">
+            <svg id="ring-svg" viewBox="0 0 200 200" style="width: 100%; max-width: 180px; aspect-ratio: 1;">
+              <circle cx="100" cy="100" r="86" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="14"/>
+              <circle id="ring-progress" cx="100" cy="100" r="86" fill="none" stroke="#185FA5" stroke-width="14" stroke-linecap="round" stroke-dasharray="540" stroke-dashoffset="285" transform="rotate(-90 100 100)" style="transition: stroke-dashoffset 0.8s cubic-bezier(.34,1.56,.64,1);"/>
+              <svg x="65" y="65" width="70" height="70" viewBox="0 0 100 100">
+                <defs>
+                  <clipPath id="dropletClip"><path d="M50 8 C 25 40 18 60 18 75 a 32 32 0 0 0 64 0 C 82 60 75 40 50 8 Z"/></clipPath>
+                </defs>
+                <g clip-path="url(#dropletClip)">
+                  <rect x="0" y="0" width="100" height="100" fill="#fff"/>
+                  <rect id="droplet-fill" x="0" y="60" width="100" height="100" fill="#378ADD" style="transition: y 0.8s cubic-bezier(.34,1.56,.64,1);"/>
+                </g>
+                <path d="M50 8 C 25 40 18 60 18 75 a 32 32 0 0 0 64 0 C 82 60 75 40 50 8 Z" fill="none" stroke="#185FA5" stroke-width="3"/>
+                <circle cx="40" cy="62" r="2.5" fill="#0C447C"/>
+                <circle cx="60" cy="62" r="2.5" fill="#0C447C"/>
+                <path d="M42 72 Q 50 78 58 72" fill="none" stroke="#0C447C" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </svg>
+            <div class="ring-readout">
+              <div class="ring-num" id="ring-num">1290</div>
+              <div class="ring-sub">of <span id="goal-display">2450</span> ml &middot; <span id="ring-pct">53</span>%</div>
+            </div>
+          </div>
+          <div class="quick-row">
+            <button class="glass-btn" data-ml="180">180 ml</button>
+            <button class="glass-btn primary" data-ml="250">250 ml</button>
+            <button class="glass-btn" data-ml="500">500 ml</button>
+          </div>
+          <div class="tab-bar">
+            <div class="tab active">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12L12 3l9 9M5 10v10h14V10"/></svg>
+              <span>Home</span>
+            </div>
+            <div class="tab">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18l6-6 4 4 8-8M21 8h-5M21 8v5"/></svg>
+              <span>Progress</span>
+            </div>
+            <div class="tab">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 1-.1 1l2 1.5-2 3.5-2.4-1a7 7 0 0 1-1.7 1L14.5 21h-5l-.3-2a7 7 0 0 1-1.7-1L5 19l-2-3.5L5 14a7 7 0 0 1 0-2L3 10.5 5 7l2.4 1a7 7 0 0 1 1.7-1L9.5 5h5l.3 2a7 7 0 0 1 1.7 1L19 7l2 3.5-2 1.5"/></svg>
+              <span>Settings</span>
+            </div>
+          </div>
+          <div class="celebration" id="celebration">
+            <svg id="confetti" width="180" height="180" viewBox="0 0 180 180" style="position: absolute; top: 24px;"></svg>
+            <div class="cel-title">Goal hit!</div>
+            <div class="cel-msg">You crushed it, Vishwajitsinh.<br/>See you tomorrow.</div>
+            <button id="reset-btn" class="reset-btn">Reset demo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="col-label">Paywall — mockup</div>
+      <div class="phone">
+        <div class="screen-paywall">
+          <div class="statusbar"><span>9:41</span><span>•••</span></div>
+          <div class="skip">Skip</div>
+          <svg class="pw-icon" width="40" height="40" viewBox="0 0 24 24">
+            <path d="M12 2 C 6 9 4 13 4 16 a 8 8 0 0 0 16 0 C 20 13 18 9 12 2 Z" fill="#185FA5"/>
+          </svg>
+          <div class="pw-title">HydroLog Premium</div>
+          <div class="pw-sub">7 days free, then keep your streak alive.</div>
+          <div class="plan featured">
+            <div class="plan-badge">Best value</div>
+            <div class="plan-row">
+              <div>
+                <div class="plan-name">Annual</div>
+                <div class="plan-sub">$29.99/yr &middot; saves 50%</div>
+              </div>
+              <div class="plan-price">$2.50/mo</div>
+            </div>
+          </div>
+          <div class="plan">
+            <div class="plan-row">
+              <div class="plan-name">Monthly</div>
+              <div class="plan-price">$4.99/mo</div>
+            </div>
+          </div>
+          <div class="plan">
+            <div class="plan-row">
+              <div class="plan-name">Lifetime</div>
+              <div class="plan-price">$59.99 once</div>
+            </div>
+          </div>
+          <ul class="feat-list">
+            <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Custom container sizes</li>
+            <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>30-day analytics + charts</li>
+            <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Streak tracking, no ads</li>
+          </ul>
+          <button class="cta">Start 7-day free trial</button>
+          <div class="restore">Restore purchases</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const goal = 2450;
+  let total = 1290;
+  const ring = document.getElementById('ring-progress');
+  const num = document.getElementById('ring-num');
+  const pct = document.getElementById('ring-pct');
+  const fill = document.getElementById('droplet-fill');
+  const cel = document.getElementById('celebration');
+  const streak = document.getElementById('streak');
+  const C = 2 * Math.PI * 86;
+  ring.setAttribute('stroke-dasharray', C);
+
+  function render() {
+    const p = Math.min(total / goal, 1);
+    ring.setAttribute('stroke-dashoffset', C * (1 - p));
+    num.textContent = total;
+    pct.textContent = Math.round(p * 100);
+    fill.setAttribute('y', 100 - (p * 100));
+    if (p >= 1 && !cel.classList.contains('show')) {
+      cel.classList.add('show');
+      streak.textContent = '4';
+      drawConfetti();
+    }
+  }
+
+  function drawConfetti() {
+    const svg = document.getElementById('confetti');
+    svg.innerHTML = '';
+    const colors = ['#185FA5', '#FAC775', '#1D9E75', '#D4537E', '#7F77DD'];
+    for (let i = 0; i < 32; i++) {
+      const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      r.setAttribute('x', 88);
+      r.setAttribute('y', 88);
+      r.setAttribute('width', 5);
+      r.setAttribute('height', 9);
+      r.setAttribute('fill', colors[i % colors.length]);
+      r.setAttribute('transform', 'rotate(' + (Math.random()*360) + ' 90 90)');
+      r.style.transition = 'all 1.5s cubic-bezier(.2,.7,.5,1)';
+      svg.appendChild(r);
+      setTimeout(() => {
+        const ang = Math.random() * Math.PI * 2;
+        const dist = 60 + Math.random() * 50;
+        r.setAttribute('x', 90 + Math.cos(ang) * dist);
+        r.setAttribute('y', 90 + Math.sin(ang) * dist);
+        r.style.opacity = '0';
+      }, 50 + i * 20);
+    }
+  }
+
+  document.querySelectorAll('.glass-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      total += parseInt(b.dataset.ml);
+      render();
+    });
+  });
+
+  document.getElementById('reset-btn').addEventListener('click', () => {
+    total = 0;
+    streak.textContent = '3';
+    cel.classList.remove('show');
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "eval_id": 2,
+  "eval_name": "funnel-question",
+  "skill_name": "rn-analytics-crash",
+  "prompt": "We have 1,000 downloads. PostHog says 600 finished onboarding, 200 reached the paywall, 25 tapped 'Start free trial', 18 finished checkout, 11 are still subscribed after 30 days. What does this tell me about where my funnel is broken? What should I look at next?",
+  "assertions": []
+}

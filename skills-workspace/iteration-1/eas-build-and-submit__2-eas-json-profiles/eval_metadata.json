@@ -1,0 +1,7 @@
+{
+  "eval_id": 2,
+  "eval_name": "eas-json-profiles",
+  "skill_name": "eas-build-and-submit",
+  "prompt": "Help me write an eas.json with three build profiles for HydroLog: a development profile (for daily coding with the dev menu), a preview profile (for sending APK files to Android beta testers), and a production profile (for the App Store + Play Store). What should each profile contain and why?",
+  "assertions": []
+}

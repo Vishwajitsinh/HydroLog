@@ -1,0 +1,23 @@
+{
+  "skill_name": "expo-rn-scaffolding",
+  "evals": [
+    {
+      "id": 0,
+      "name": "scaffold-fresh-hydrolog",
+      "prompt": "I just installed Node and want to start building HydroLog, my water tracking app. It needs three tabs (Home/Progress/Settings), a Zustand store for water logs that persists when I close the app, and an onboarding flow that asks for the user's weight and computes a daily ml goal (35ml per kg). Can you walk me through scaffolding this from scratch? I'm a beginner so please be specific about what files to create and what to put in them.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "fix-onboarding-loop",
+      "prompt": "Bug in my Expo app — every time I close and reopen the app, the onboarding flow starts over even though I've completed it. I'm using Zustand with persist + AsyncStorage. The store value `onboardingComplete` is set to true when onboarding finishes, and I'm reading it in app/_layout.tsx to decide whether to show (onboarding) or (tabs). What's going wrong?",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "explain-store-pattern",
+      "prompt": "I have a working scaffold but my Zustand store is getting messy. Right now I'm storing both `todayLogs` (an array) AND `todayTotal` (a number) and they keep getting out of sync. What's the right way to structure the state?",
+      "files": []
+    }
+  ]
+}

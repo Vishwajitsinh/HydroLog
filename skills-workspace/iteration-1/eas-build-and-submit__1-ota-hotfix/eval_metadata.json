@@ -1,0 +1,7 @@
+{
+  "eval_id": 1,
+  "eval_name": "ota-hotfix",
+  "skill_name": "eas-build-and-submit",
+  "prompt": "After launch a user reported a crash on the Settings screen when they tap 'Change goal'. I've fixed the bug in JS only \u2014 no native module changes. I don't want to wait 24-72 hrs for App Store review just to push this fix. How do I get the fix to existing users immediately using EAS?",
+  "assertions": []
+}

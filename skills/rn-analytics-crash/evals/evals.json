@@ -1,0 +1,23 @@
+{
+  "skill_name": "rn-analytics-crash",
+  "evals": [
+    {
+      "id": 0,
+      "name": "core-event-tracking",
+      "prompt": "I want to know if HydroLog is working — are users finishing onboarding, logging water, hitting the paywall, subscribing? I've heard PostHog is good for product analytics. What events should I track (don't drown me in 50 events — give me the minimum that answers strategic questions), and where should I put the track() calls in my React Native code?",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "sentry-setup-pii",
+      "prompt": "I need crash reporting in HydroLog using Sentry. But I'm worried about leaking user PII — Sentry breadcrumbs and event data could include names, emails, etc. Can you walk me through the setup AND show me how to scrub PII from events before they're sent?",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "funnel-question",
+      "prompt": "We have 1,000 downloads. PostHog says 600 finished onboarding, 200 reached the paywall, 25 tapped 'Start free trial', 18 finished checkout, 11 are still subscribed after 30 days. What does this tell me about where my funnel is broken? What should I look at next?",
+      "files": []
+    }
+  ]
+}
