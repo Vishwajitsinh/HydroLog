@@ -15,7 +15,12 @@ body {
 }
 .wrap { max-width: 760px; margin: 0 auto; }
 .intro h1 { font-size: 24px; font-weight: 600; margin: 0 0 6px; }
-.intro p { color: #475569; margin: 0 0 24px; font-size: 14px; line-height: 1.6; }
+.intro p { color: #475569; margin: 0 0 6px; font-size: 14px; line-height: 1.6; }
+.intro .shortcuts { color: #64748b; font-size: 12px; margin: 0 0 24px; }
+.intro .shortcuts kbd {
+  background: #e2e8f0; border: 1px solid #cbd5e1; border-radius: 4px;
+  padding: 1px 5px; font-size: 11px; font-family: inherit;
+}
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
 .col-label { font-size: 12px; color: #64748b; text-align: center; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; }
@@ -66,8 +71,28 @@ body {
 }
 .glass-btn:hover { background: #F0F8FF; transform: translateY(-1px); }
 .glass-btn:active { transform: scale(0.94); }
+.glass-btn:focus-visible { outline: 2px solid #185FA5; outline-offset: 2px; }
 .glass-btn.primary { background: #185FA5; color: white; border-color: #185FA5; }
 .glass-btn.primary:hover { background: #1E6FBE; }
+.actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+.icon-btn {
+  background: white; border: 1px solid #B5D4F4;
+  border-radius: 10px; padding: 7px 4px;
+  font-size: 11px; color: #64748b; font-weight: 500;
+  cursor: pointer; transition: transform 0.15s, background 0.15s;
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+}
+.icon-btn:hover { background: #F0F8FF; transform: translateY(-1px); }
+.icon-btn:active { transform: scale(0.94); }
+.icon-btn:focus-visible { outline: 2px solid #185FA5; outline-offset: 2px; }
+.icon-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+.log-strip {
+  margin-top: 6px;
+  background: white; border-radius: 10px;
+  padding: 5px 8px; font-size: 10px; color: #64748b;
+  min-height: 22px; line-height: 1.4;
+  border: 1px solid #dde5f0;
+}
 .tab-bar {
   background: white; border-radius: 12px; margin-top: 8px;
   padding: 6px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px;
@@ -124,7 +149,8 @@ body {
 <div class="wrap">
   <div class="intro">
     <h1>HydroLog — interactive prototype</h1>
-    <p>This is a clickable mockup. Tap the quick-log buttons on the left phone to add water — watch the ring fill, the droplet character rise, and the celebration fire when you hit your daily goal of 2,450 ml. The right phone is a static paywall mockup.</p>
+    <p>Tap the quick-log buttons on the left phone to add water — watch the ring fill, the droplet rise, and the celebration fire when you hit your 2,450 ml goal.</p>
+    <p class="shortcuts">Keyboard shortcuts: <kbd>1</kbd> 180 ml &nbsp; <kbd>2</kbd> 250 ml &nbsp; <kbd>3</kbd> 500 ml &nbsp; <kbd>Z</kbd> undo last</p>
   </div>
 
   <div class="grid">
@@ -135,31 +161,31 @@ body {
           <div class="statusbar"><span>9:41</span><span>•••</span></div>
           <div class="header">
             <div class="greeting">Hi Vishwajitsinh</div>
-            <div class="streak">
-              <svg width="10" height="10" viewBox="0 0 24 24" fill="#633806"><path d="M12 2c0 4-3 6-3 10a3 3 0 0 0 6 0c0-1-1-2-1-2s2 2 2 5a4 4 0 0 1-8 0c0-5 4-9 4-13z"/></svg>
+            <div class="streak" aria-label="3-day streak">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="#633806" aria-hidden="true"><path d="M12 2c0 4-3 6-3 10a3 3 0 0 0 6 0c0-1-1-2-1-2s2 2 2 5a4 4 0 0 1-8 0c0-5 4-9 4-13z"/></svg>
               <span id="streak">3</span>
             </div>
           </div>
-          <div class="weekdots">
-            <span style="background: #185FA5;"></span>
-            <span style="background: #185FA5;"></span>
-            <span style="background: #185FA5;"></span>
-            <span style="background: #B5D4F4;"></span>
-            <span style="background: #B5D4F4;"></span>
-            <span style="background: #B5D4F4;"></span>
-            <span style="background: #B5D4F4; outline: 2px solid #185FA5; outline-offset: 1px;"></span>
+          <div class="weekdots" role="list" aria-label="Weekly progress">
+            <span role="listitem" aria-label="Day complete" style="background: #185FA5;"></span>
+            <span role="listitem" aria-label="Day complete" style="background: #185FA5;"></span>
+            <span role="listitem" aria-label="Day complete" style="background: #185FA5;"></span>
+            <span role="listitem" aria-label="Day incomplete" style="background: #B5D4F4;"></span>
+            <span role="listitem" aria-label="Day incomplete" style="background: #B5D4F4;"></span>
+            <span role="listitem" aria-label="Day incomplete" style="background: #B5D4F4;"></span>
+            <span role="listitem" aria-label="Today" style="background: #B5D4F4; outline: 2px solid #185FA5; outline-offset: 1px;"></span>
           </div>
-          <div class="ring-area">
-            <svg id="ring-svg" viewBox="0 0 200 200" style="width: 100%; max-width: 180px; aspect-ratio: 1;">
+          <div class="ring-area" role="progressbar" aria-valuenow="53" aria-valuemin="0" aria-valuemax="100" aria-label="Hydration progress">
+            <svg id="ring-svg" viewBox="0 0 200 200" style="width: 100%; max-width: 180px; aspect-ratio: 1;" aria-hidden="true">
               <circle cx="100" cy="100" r="86" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="14"/>
-              <circle id="ring-progress" cx="100" cy="100" r="86" fill="none" stroke="#185FA5" stroke-width="14" stroke-linecap="round" stroke-dasharray="540" stroke-dashoffset="285" transform="rotate(-90 100 100)" style="transition: stroke-dashoffset 0.8s cubic-bezier(.34,1.56,.64,1);"/>
+              <circle id="ring-progress" cx="100" cy="100" r="86" fill="none" stroke="#185FA5" stroke-width="14" stroke-linecap="round" transform="rotate(-90 100 100)" style="transition: stroke-dashoffset 0.8s cubic-bezier(.34,1.56,.64,1);"/>
               <svg x="65" y="65" width="70" height="70" viewBox="0 0 100 100">
                 <defs>
                   <clipPath id="dropletClip"><path d="M50 8 C 25 40 18 60 18 75 a 32 32 0 0 0 64 0 C 82 60 75 40 50 8 Z"/></clipPath>
                 </defs>
                 <g clip-path="url(#dropletClip)">
                   <rect x="0" y="0" width="100" height="100" fill="#fff"/>
-                  <rect id="droplet-fill" x="0" y="60" width="100" height="100" fill="#378ADD" style="transition: y 0.8s cubic-bezier(.34,1.56,.64,1);"/>
+                  <rect id="droplet-fill" x="0" width="100" height="100" fill="#378ADD" style="transition: y 0.8s cubic-bezier(.34,1.56,.64,1);"/>
                 </g>
                 <path d="M50 8 C 25 40 18 60 18 75 a 32 32 0 0 0 64 0 C 82 60 75 40 50 8 Z" fill="none" stroke="#185FA5" stroke-width="3"/>
                 <circle cx="40" cy="62" r="2.5" fill="#0C447C"/>
@@ -168,31 +194,42 @@ body {
               </svg>
             </svg>
             <div class="ring-readout">
-              <div class="ring-num" id="ring-num">1290</div>
+              <div class="ring-num" id="ring-num" aria-live="polite">1290</div>
               <div class="ring-sub">of <span id="goal-display">2450</span> ml &middot; <span id="ring-pct">53</span>%</div>
             </div>
           </div>
-          <div class="quick-row">
-            <button class="glass-btn" data-ml="180">180 ml</button>
-            <button class="glass-btn primary" data-ml="250">250 ml</button>
-            <button class="glass-btn" data-ml="500">500 ml</button>
+          <div class="quick-row" role="group" aria-label="Quick log">
+            <button class="glass-btn" data-ml="180" aria-label="Log 180 ml (press 1)">180 ml</button>
+            <button class="glass-btn primary" data-ml="250" aria-label="Log 250 ml (press 2)">250 ml</button>
+            <button class="glass-btn" data-ml="500" aria-label="Log 500 ml (press 3)">500 ml</button>
           </div>
-          <div class="tab-bar">
-            <div class="tab active">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12L12 3l9 9M5 10v10h14V10"/></svg>
+          <div class="actions-row">
+            <button class="icon-btn" id="undo-btn" disabled aria-label="Undo last entry">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 9l4-4-4-4M3 9h13a5 5 0 0 1 0 10H9"/></svg>
+              Undo
+            </button>
+            <button class="icon-btn" id="custom-btn" aria-label="Log custom amount">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Custom
+            </button>
+          </div>
+          <div class="log-strip" id="log-strip" aria-live="polite" aria-label="Recent entries">—</div>
+          <div class="tab-bar" role="tablist">
+            <div class="tab active" role="tab" aria-selected="true" aria-label="Home">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12L12 3l9 9M5 10v10h14V10"/></svg>
               <span>Home</span>
             </div>
-            <div class="tab">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18l6-6 4 4 8-8M21 8h-5M21 8v5"/></svg>
+            <div class="tab" role="tab" aria-selected="false" aria-label="Progress">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18l6-6 4 4 8-8M21 8h-5M21 8v5"/></svg>
               <span>Progress</span>
             </div>
-            <div class="tab">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 1-.1 1l2 1.5-2 3.5-2.4-1a7 7 0 0 1-1.7 1L14.5 21h-5l-.3-2a7 7 0 0 1-1.7-1L5 19l-2-3.5L5 14a7 7 0 0 1 0-2L3 10.5 5 7l2.4 1a7 7 0 0 1 1.7-1L9.5 5h5l.3 2a7 7 0 0 1 1.7 1L19 7l2 3.5-2 1.5"/></svg>
+            <div class="tab" role="tab" aria-selected="false" aria-label="Settings">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 1-.1 1l2 1.5-2 3.5-2.4-1a7 7 0 0 1-1.7 1L14.5 21h-5l-.3-2a7 7 0 0 1-1.7-1L5 19l-2-3.5L5 14a7 7 0 0 1 0-2L3 10.5 5 7l2.4 1a7 7 0 0 1 1.7-1L9.5 5h5l.3 2a7 7 0 0 1 1.7 1L19 7l2 3.5-2 1.5"/></svg>
               <span>Settings</span>
             </div>
           </div>
-          <div class="celebration" id="celebration">
-            <svg id="confetti" width="180" height="180" viewBox="0 0 180 180" style="position: absolute; top: 24px;"></svg>
+          <div class="celebration" id="celebration" role="dialog" aria-label="Goal achieved" aria-modal="true">
+            <svg id="confetti" width="180" height="180" viewBox="0 0 180 180" style="position: absolute; top: 24px;" aria-hidden="true"></svg>
             <div class="cel-title">Goal hit!</div>
             <div class="cel-msg">You crushed it, Vishwajitsinh.<br/>See you tomorrow.</div>
             <button id="reset-btn" class="reset-btn">Reset demo</button>
@@ -207,12 +244,12 @@ body {
         <div class="screen-paywall">
           <div class="statusbar"><span>9:41</span><span>•••</span></div>
           <div class="skip">Skip</div>
-          <svg class="pw-icon" width="40" height="40" viewBox="0 0 24 24">
+          <svg class="pw-icon" width="40" height="40" viewBox="0 0 24 24" aria-label="HydroLog drop icon" role="img">
             <path d="M12 2 C 6 9 4 13 4 16 a 8 8 0 0 0 16 0 C 20 13 18 9 12 2 Z" fill="#185FA5"/>
           </svg>
           <div class="pw-title">HydroLog Premium</div>
           <div class="pw-sub">7 days free, then keep your streak alive.</div>
-          <div class="plan featured">
+          <div class="plan featured" role="radio" aria-checked="true" aria-label="Annual plan, $2.50 per month, best value">
             <div class="plan-badge">Best value</div>
             <div class="plan-row">
               <div>
@@ -222,25 +259,25 @@ body {
               <div class="plan-price">$2.50/mo</div>
             </div>
           </div>
-          <div class="plan">
+          <div class="plan" role="radio" aria-checked="false" aria-label="Monthly plan, $4.99 per month">
             <div class="plan-row">
               <div class="plan-name">Monthly</div>
               <div class="plan-price">$4.99/mo</div>
             </div>
           </div>
-          <div class="plan">
+          <div class="plan" role="radio" aria-checked="false" aria-label="Lifetime plan, $59.99 one time">
             <div class="plan-row">
               <div class="plan-name">Lifetime</div>
               <div class="plan-price">$59.99 once</div>
             </div>
           </div>
-          <ul class="feat-list">
-            <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Custom container sizes</li>
-            <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>30-day analytics + charts</li>
-            <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Streak tracking, no ads</li>
+          <ul class="feat-list" aria-label="Premium features">
+            <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Custom container sizes</li>
+            <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>30-day analytics + charts</li>
+            <li><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Streak tracking, no ads</li>
           </ul>
           <button class="cta">Start 7-day free trial</button>
-          <div class="restore">Restore purchases</div>
+          <div class="restore" role="button" tabindex="0">Restore purchases</div>
         </div>
       </div>
     </div>
@@ -249,28 +286,61 @@ body {
 
 <script>
 (function(){
-  const goal = 2450;
+  const GOAL = 2450;
+  const C = 2 * Math.PI * 86;
   let total = 1290;
+  let history = [];
+
   const ring = document.getElementById('ring-progress');
-  const num = document.getElementById('ring-num');
-  const pct = document.getElementById('ring-pct');
+  const numEl = document.getElementById('ring-num');
+  const pctEl = document.getElementById('ring-pct');
+  const progressEl = document.querySelector('[role="progressbar"]');
   const fill = document.getElementById('droplet-fill');
   const cel = document.getElementById('celebration');
-  const streak = document.getElementById('streak');
-  const C = 2 * Math.PI * 86;
+  const streakEl = document.getElementById('streak');
+  const undoBtn = document.getElementById('undo-btn');
+  const logStrip = document.getElementById('log-strip');
+
   ring.setAttribute('stroke-dasharray', C);
 
   function render() {
-    const p = Math.min(total / goal, 1);
+    const p = Math.min(total / GOAL, 1);
     ring.setAttribute('stroke-dashoffset', C * (1 - p));
-    num.textContent = total;
-    pct.textContent = Math.round(p * 100);
-    fill.setAttribute('y', 100 - (p * 100));
+    numEl.textContent = total;
+    pctEl.textContent = Math.round(p * 100);
+    fill.setAttribute('y', 100 - p * 100);
+    progressEl.setAttribute('aria-valuenow', Math.round(p * 100));
+
+    undoBtn.disabled = history.length === 0;
+
+    if (history.length > 0) {
+      logStrip.textContent = history.slice(-4).reverse().map(e => `+${e} ml`).join('  ·  ');
+    } else {
+      logStrip.textContent = '—';
+    }
+
     if (p >= 1 && !cel.classList.contains('show')) {
       cel.classList.add('show');
-      streak.textContent = '4';
+      streakEl.textContent = '4';
       drawConfetti();
     }
+  }
+
+  function logWater(ml) {
+    total += ml;
+    history.push(ml);
+    render();
+  }
+
+  function undo() {
+    if (history.length === 0) return;
+    const last = history.pop();
+    total = Math.max(0, total - last);
+    if (cel.classList.contains('show') && total < GOAL) {
+      cel.classList.remove('show');
+      streakEl.textContent = '3';
+    }
+    render();
   }
 
   function drawConfetti() {
@@ -284,7 +354,7 @@ body {
       r.setAttribute('width', 5);
       r.setAttribute('height', 9);
       r.setAttribute('fill', colors[i % colors.length]);
-      r.setAttribute('transform', 'rotate(' + (Math.random()*360) + ' 90 90)');
+      r.setAttribute('transform', 'rotate(' + (Math.random() * 360) + ' 90 90)');
       r.style.transition = 'all 1.5s cubic-bezier(.2,.7,.5,1)';
       svg.appendChild(r);
       setTimeout(() => {
@@ -298,17 +368,31 @@ body {
   }
 
   document.querySelectorAll('.glass-btn').forEach(b => {
-    b.addEventListener('click', () => {
-      total += parseInt(b.dataset.ml);
-      render();
-    });
+    b.addEventListener('click', () => logWater(parseInt(b.dataset.ml, 10)));
+  });
+
+  undoBtn.addEventListener('click', undo);
+
+  document.getElementById('custom-btn').addEventListener('click', () => {
+    const raw = prompt('Enter amount in ml (e.g. 350):');
+    if (!raw) return;
+    const ml = parseInt(raw, 10);
+    if (!isNaN(ml) && ml > 0 && ml <= 2000) logWater(ml);
   });
 
   document.getElementById('reset-btn').addEventListener('click', () => {
     total = 0;
-    streak.textContent = '3';
+    history = [];
+    streakEl.textContent = '3';
     cel.classList.remove('show');
     render();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    const map = { '1': 180, '2': 250, '3': 500 };
+    if (map[e.key]) logWater(map[e.key]);
+    if (e.key === 'z' || e.key === 'Z') undo();
   });
 
   render();
